@@ -32,6 +32,16 @@ versionRange = "[13.0.8,)"
 ordering = "AFTER"
 side = "BOTH"
 
+
+# Every Compat is bundled for its NeoForge API, but its integration is enabled
+# only when the mod is present in the runtime mod list.
+[[dependencies.bbb]]
+modId = "everycomp"
+type = "optional"
+versionRange = "[2.9.6,)"
+ordering = "AFTER"
+side = "BOTH"
+
 # Create integration is data-driven (Create block tags); Create remains optional.
 [[dependencies.bbb]]
 modId = "create"
