@@ -32,3 +32,38 @@ sourceSets {
         resources.exclude '.cache'
     }
 }
+
+
+// Minecraft 1.21 renamed the recipe resource directory to "recipe" and
+// changed the recipe result item field from "item" to "id". The upstream
+// resource set already uses the 1.21 directory layout, but some recipe
+// JSONs still contain the pre-1.20.5 result schema. Normalize and validate
+// these files before they are packaged into either platform jar.
+tasks.named("processResources").configure {
+    doLast {
+        def recipeDirectory = new File(destinationDir, "data/bbb/recipe")
+        if (!recipeDirectory.exists()) {
+            return
+        }
+
+        fileTree(recipeDirectory).matching { include "**/*.json" }.files.each { recipeFile ->
+            def recipe = new groovy.json.JsonSlurper().parse(recipeFile)
+            if (!(recipe.result instanceof Map)) {
+                throw new GradleException("Recipe has no result object: ${recipeFile}")
+            }
+
+            if (recipe.result.containsKey("item") && !recipe.result.containsKey("id")) {
+                recipe.result.id = recipe.result.remove("item")
+            }
+
+            if (!(recipe.result.id instanceof String) || recipe.result.id.isBlank()) {
+                throw new GradleException("Recipe result is missing a valid 1.21 item id: ${recipeFile}")
+            }
+
+            recipeFile.setText(
+                groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(recipe)) + System.lineSeparator(),
+                "UTF-8"
+            )
+        }
+    }
+}
