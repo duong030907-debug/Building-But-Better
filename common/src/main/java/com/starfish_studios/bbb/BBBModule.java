@@ -48,7 +48,7 @@ public class BBBModule extends SimpleModule {
     public final SimpleEntrySet<WoodType, Block> lattices;
 
     public static void init(String modId) {
-        new BBBModule(MOD_ID);
+        new BBBModule(modId);
     }
 
     @Override
