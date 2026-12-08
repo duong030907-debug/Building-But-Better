@@ -29,6 +29,12 @@ The NeoForge module uses:
 - **Moonlight Lib:** retained as the library/API used by Every Compat.
 - **Create:** optional compatibility is retained through the Create block tags under `common/src/main/resources/data/create/`. Create itself is not bundled and is not required to launch Building But Better.
 
+## Data and development
+
+- Existing recipes, loot tables, advancements, and tags are included in the common resources.
+- The common resource-processing task upgrades legacy recipe output fields (`result.item`) to the Minecraft 1.21 format (`result.id`) and fails the build if a recipe has an invalid result.
+- The data-generation entrypoint remains Fabric-specific; NeoForge runtime does not depend on datagen because the generated resources are committed.
+
 ## Notes
 
-The `neoforge/1.21.1` branch is based on the upstream authors' Architectury 1.21.1 port, with NeoForge metadata and CI adjustments. The original repository branches are unchanged.
+The `neoforge/1.21.1` branch is based on the upstream authors' Architectury 1.21.1 port, with NeoForge-specific fixes and CI adjustments. The original `1.21.1` branch remains unchanged.
