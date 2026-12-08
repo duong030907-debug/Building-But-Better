@@ -1,6 +1,6 @@
 # Build the Fabric and NeoForge modules with the Java version required by Minecraft 1.21.1.
 name: build
-on: [pull_request, push]
+on: [pull_request, push, workflow_dispatch]
 
 jobs:
   build:
